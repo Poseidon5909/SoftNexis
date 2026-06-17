@@ -5,18 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bean Haven Cafe</title>
   <link rel="stylesheet" href="styles/main.css">
+  <script src="scripts/main.js" defer></script>
 </head>
 <body>
   <header>
     <div class="site-header">
       <p class="tagline">Fresh coffee, warm pastries, local comfort</p>
       <h1>Bean Haven Cafe</h1>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">
+        Dark mode
+      </button>
       <nav class="navbar" aria-label="Main navigation">
         <span class="menu-icon" aria-hidden="true">Menu</span>
         <ul class="nav-links">
           <li><a href="#about">About</a></li>
           <li><a href="#coffee-menu">Menu</a></li>
           <li><a href="#visit">Visit</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
     </div>
@@ -31,6 +36,9 @@
           and simple lunch plates in a calm, welcoming space.
         </p>
         <a class="button-link" href="#coffee-menu">View the menu</a>
+        <button id="info-btn" class="secondary-button" type="button" aria-haspopup="dialog">
+          Cafe details
+        </button>
       </div>
       <picture>
         <source
@@ -68,32 +76,39 @@
 
     <section id="coffee-menu" class="content-section menu-section" aria-labelledby="menu-heading">
       <h2 id="menu-heading">Cafe Menu</h2>
+      <div class="filter-controls" aria-label="Filter menu items">
+        <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-button" type="button" data-filter="drinks" aria-pressed="false">Drinks</button>
+        <button class="filter-button" type="button" data-filter="bakery" aria-pressed="false">Bakery</button>
+        <button class="filter-button" type="button" data-filter="favorites" aria-pressed="false">Favorites</button>
+      </div>
       <article class="menu-card">
         <h3>Espresso Drinks</h3>
         <ul>
-          <li><span>Cappuccino</span><strong>$4.25</strong></li>
-          <li><span>Vanilla Latte</span><strong>$4.75</strong></li>
-          <li><span>Mocha</span><strong>$5.00</strong></li>
+          <li data-category="drinks"><span>Cappuccino</span><strong>$4.25</strong></li>
+          <li data-category="drinks"><span>Vanilla Latte</span><strong>$4.75</strong></li>
+          <li data-category="drinks"><span>Mocha</span><strong>$5.00</strong></li>
         </ul>
       </article>
 
       <article class="menu-card">
         <h3>Bakery Favorites</h3>
         <ul>
-          <li><span>Butter Croissant</span><strong>$3.50</strong></li>
-          <li><span>Blueberry Muffin</span><strong>$3.25</strong></li>
-          <li><span>Chocolate Scone</span><strong>$3.75</strong></li>
+          <li data-category="bakery"><span>Butter Croissant</span><strong>$3.50</strong></li>
+          <li data-category="bakery"><span>Blueberry Muffin</span><strong>$3.25</strong></li>
+          <li data-category="bakery"><span>Chocolate Scone</span><strong>$3.75</strong></li>
         </ul>
       </article>
 
       <article class="menu-card">
         <h3>Customer Favorites</h3>
         <ol>
-          <li>Honey oat latte</li>
-          <li>Seasonal fruit tart</li>
-          <li>Tomato basil toast</li>
+          <li data-category="favorites">Honey oat latte</li>
+          <li data-category="favorites">Seasonal fruit tart</li>
+          <li data-category="favorites">Tomato basil toast</li>
         </ol>
       </article>
+      <p id="filter-status" class="sr-status" aria-live="polite"></p>
     </section>
 
     <section class="content-section gallery-section" aria-labelledby="gallery-heading">
@@ -129,7 +144,41 @@
         <p>Seating is first come, first served.</p>
       </article>
     </section>
+
+    <section id="contact" class="content-section contact-section" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact Us</h2>
+      <form id="contact-form" novalidate>
+        <div class="form-field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+          <span class="field-error" id="name-error"></span>
+        </div>
+        <div class="form-field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+          <span class="field-error" id="email-error"></span>
+        </div>
+        <div class="form-field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+          <span class="field-error" id="message-error"></span>
+        </div>
+        <button class="button-link" type="submit">Send message</button>
+        <p id="form-status" class="form-status" aria-live="polite"></p>
+      </form>
+    </section>
   </main>
+
+  <div id="info-modal" class="modal" role="dialog" aria-hidden="true" aria-labelledby="modal-title" aria-modal="true">
+    <div class="modal-panel">
+      <button id="close-modal" class="modal-close" type="button" aria-label="Close cafe details">Close</button>
+      <h2 id="modal-title">Cafe Details</h2>
+      <p>
+        Bean Haven Cafe is a quiet local spot with fresh espresso, bakery items,
+        and comfortable tables for short visits or relaxed study sessions.
+      </p>
+    </div>
+  </div>
 
   <footer>
     <p>&copy; 2026 Bean Haven Cafe. Crafted for a front-end foundations assignment.</p>
